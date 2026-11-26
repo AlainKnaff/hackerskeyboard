@@ -34,7 +34,7 @@ See the **[Release Notes](../../releases)** for changes in this version.
 
 Having problems? See the **[User's Guide](https://github.com/klausw/hackerskeyboard/wiki/UsersGuide)** and **[FAQ](https://github.com/klausw/hackerskeyboard/wiki/FrequentlyAskedQuestions)**, and check the [issue tracker](../../issues/) for known bugs or filing new ones. (For the moment the wiki resources still point to the original software, this will change soon)
 
-Comments, requests, or contributions? Join the [discussion group](discussions/).
+Comments, requests, or contributions? Join the [discussion group](../../discussions/).
 
 Application developers: see [the page about keyboard support in applications](https://github.com/klausw/hackerskeyboard/wiki/KeyboardSupportInApplications) if you want to enable the additional keys in your Android application, the same method also works for hardware USB or Bluetooth keyboards.
 
