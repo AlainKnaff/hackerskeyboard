@@ -4,7 +4,7 @@ This is a fork of the original hacker's keyboard by Klaus Weidner. The original 
 
 Since end of November 2026, my fork is available on F-Droid as [Son of hacker's keyboard](https://f-droid.org/en/packages/lu.knaff.alain.son_of_hacker/)
 
-[Releases here](releases)
+[Releases here](../../releases)
 
 ## Overview ##
 
@@ -30,9 +30,9 @@ from F-Droid, plus [dictionary packs for AnySoftKeyboard](https://anysoftkeyboar
 
 ## Additional resources ##
 
-See the **[Release Notes](releases)** for changes in this version.
+See the **[Release Notes](../../releases)** for changes in this version.
 
-Having problems? See the **[User's Guide](https://github.com/klausw/hackerskeyboard/wiki/UsersGuide)** and **[FAQ](https://github.com/klausw/hackerskeyboard/wiki/FrequentlyAskedQuestions)**, and check the [issue tracker](issues/) for known bugs or filing new ones. (For the moment the wiki resources still point to the original software, this will change soon)
+Having problems? See the **[User's Guide](https://github.com/klausw/hackerskeyboard/wiki/UsersGuide)** and **[FAQ](https://github.com/klausw/hackerskeyboard/wiki/FrequentlyAskedQuestions)**, and check the [issue tracker](../../issues/) for known bugs or filing new ones. (For the moment the wiki resources still point to the original software, this will change soon)
 
 Comments, requests, or contributions? Join the [discussion group](discussions/).
 
