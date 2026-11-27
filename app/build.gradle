@@ -36,6 +36,14 @@ android {
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             signingConfig = signingConfigs.release
         }
+
+	// compile with ./gradlew assembleLocal check to get readable stack
+	// traces
+	local {
+	    initWith release
+            minifyEnabled = false
+            matchingFallbacks = ['release']
+	}
     }
     externalNativeBuild {
         cmake {
