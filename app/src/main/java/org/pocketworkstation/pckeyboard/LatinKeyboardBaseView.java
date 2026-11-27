@@ -57,13 +57,11 @@ import android.widget.TextView;
 
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
-import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
-import java.util.Locale;
 import java.util.WeakHashMap;
 
 /**
@@ -624,7 +622,7 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
                     if (mDisambiguateSwipe && endingVelocityX <= velocityX / 4) {
                         if (swipeLeft()) return true;
                     }
-                } else if (velocityY < -mSwipeThreshold && absX < absY && deltaY < -travelMin) {
+                } else if (velocityY < -mSwipeThreshold && absDeltaX < absDeltaY && deltaY < -travelMin) {
                     if (mDisambiguateSwipe && endingVelocityY <= velocityY / 4) {
                         if (swipeUp()) return true;
                     }

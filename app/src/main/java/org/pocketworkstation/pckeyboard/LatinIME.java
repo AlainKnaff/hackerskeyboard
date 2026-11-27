@@ -29,6 +29,8 @@ import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.content.BroadcastReceiver;
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
@@ -2812,6 +2814,30 @@ public class LatinIME extends InputMethodService implements
         setCandidatesViewShown(isPredictionOn());
     }
 
+    void paste() {
+	ClipboardManager clipboard =
+            (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+
+	if (clipboard == null) {
+	    return;
+	}
+
+	ClipData clip = clipboard.getPrimaryClip();
+	if (clip == null || clip.getItemCount() == 0) {
+	    return;
+	}
+
+	CharSequence text = clip.getItemAt(0).coerceToText(this);
+	if (text == null) {
+	    return;
+	}
+
+	InputConnection connection = getCurrentInputConnection();
+	if (connection != null) {
+	    connection.commitText(text.toString(), 1);
+	}
+    }
+
     public void onSharedPreferenceChanged(SharedPreferences sharedPreferences,
             String key) {
         Log.i("PCKeyboard", "onSharedPreferenceChanged()");
@@ -2950,6 +2976,8 @@ public class LatinIME extends InputMethodService implements
             toggleLanguage(false, false);
         } else if (action.equals("lang_next")) {
             toggleLanguage(false, true);
+        } else if (action.equals("paste")) {
+            paste();
         } else if (action.equals("full_mode")) {
             if (isPortrait()) {
                 mKeyboardModeOverridePortrait = (mKeyboardModeOverridePortrait + 1) % mNumKeyboardModes;

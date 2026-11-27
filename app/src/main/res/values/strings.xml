@@ -408,7 +408,8 @@
         <item>Increase height</item>
         <item>Decrease height</item>
         <item>Previous language</item>
--       <item>Next language</item>
+	<item>Next language</item>
+	<item>Paste</item>
         </string-array>
     <string-array name="swipe_action_values">
         <item>none</item>
@@ -421,7 +422,8 @@
         <item>height_up</item>
         <item>height_down</item>
         <item>lang_prev</item>
--       <item>lang_next</item>
+	<item>lang_next</item>
+	<item>paste</item>
     </string-array>
     <string name="default_swipe_up">extension</string>
     <string name="default_swipe_down">close</string>
