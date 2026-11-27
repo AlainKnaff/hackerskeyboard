@@ -426,6 +426,10 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
                 mQueue.add(tracker);
         }
 
+	public void clear() {
+            mQueue.clear();
+	}
+
         public void remove(PointerTracker tracker) {
             mQueue.remove(tracker);
         }
@@ -474,6 +478,8 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
     public LatinKeyboardBaseView(Context context, AttributeSet attrs) {
         this(context, attrs, R.attr.keyboardViewStyle);
     }
+
+    private boolean flinging = false;
 
     public LatinKeyboardBaseView(Context context, AttributeSet attrs, int defStyle) {
         super(context, attrs, defStyle);
@@ -589,10 +595,17 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
             @Override
             public boolean onFling(MotionEvent me1, MotionEvent me2, float velocityX,
                     float velocityY) {
+	      try {
+                flinging = true;
+
                 final float absX = Math.abs(velocityX);
                 final float absY = Math.abs(velocityY);
                 float deltaX = me2.getX() - me1.getX();
                 float deltaY = me2.getY() - me1.getY();
+
+                final float absDeltaX = Math.abs(deltaX);
+                final float absDeltaY = Math.abs(deltaY);
+
                 mSwipeTracker.computeCurrentVelocity(1000);
                 final float endingVelocityX = mSwipeTracker.getXVelocity();
                 final float endingVelocityY = mSwipeTracker.getYVelocity();
@@ -615,12 +628,15 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
                     if (mDisambiguateSwipe && endingVelocityY <= velocityY / 4) {
                         if (swipeUp()) return true;
                     }
-                } else if (velocityY > mSwipeThreshold && absX < absY / 2 && deltaY > travelMin) {
+                } else if (velocityY > mSwipeThreshold && absDeltaX < absDeltaY / 2 && deltaY > travelMin) {
                     if (mDisambiguateSwipe && endingVelocityY >= velocityY / 4) {
                         if (swipeDown()) return true;
                     }
-                }
+		}
                 return false;
+	      } finally {
+		flinging = false;
+	      }
             }
         };
 
@@ -1817,7 +1833,10 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
                 mMiniKeyboardPopup.dismiss();
             }
             mMiniKeyboardVisible = false;
-            mPointerQueue.releaseAllPointersExcept(null, 0); // https://github.com/klausw/hackerskeyboard/issues/477
+	    if(flinging)
+		mPointerQueue.clear();
+	    else
+		mPointerQueue.releaseAllPointersExcept(null, 0); // https://github.com/klausw/hackerskeyboard/issues/477
             invalidateAllKeys();
         }
     }
