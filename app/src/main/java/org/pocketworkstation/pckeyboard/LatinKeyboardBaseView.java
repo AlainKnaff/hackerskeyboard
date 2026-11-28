@@ -424,6 +424,12 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
                 mQueue.add(tracker);
         }
 
+        public boolean clear() {
+            PointerTracker.clearSlideKeys();
+            mQueue.clear();
+            return true;
+        }
+
         public void remove(PointerTracker tracker) {
             mQueue.remove(tracker);
         }
@@ -607,19 +613,19 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
 //                        + " dX=" + deltaX + " dy=" + deltaY + " min=" + travelMin);
                 if (velocityX > mSwipeThreshold && absY < absX && deltaX > travelMin) {
                     if (mDisambiguateSwipe && endingVelocityX >= velocityX / 4) {
-                        if (swipeRight()) return true;
+                        if (swipeRight()) return mPointerQueue.clear();
                     }
                 } else if (velocityX < -mSwipeThreshold && absY < absX && deltaX < -travelMin) {
                     if (mDisambiguateSwipe && endingVelocityX <= velocityX / 4) {
-                        if (swipeLeft()) return true;
+                        if (swipeLeft()) return mPointerQueue.clear();
                     }
                 } else if (velocityY < -mSwipeThreshold && absDeltaX < absDeltaY && deltaY < -travelMin) {
                     if (mDisambiguateSwipe && endingVelocityY <= velocityY / 4) {
-                        if (swipeUp()) return true;
+                        if (swipeUp()) return mPointerQueue.clear();
                     }
                 } else if (velocityY > mSwipeThreshold && absDeltaX < absDeltaY / 2 && deltaY > travelMin) {
                     if (mDisambiguateSwipe && endingVelocityY >= velocityY / 4) {
-                        if (swipeDown()) return true;
+                        if (swipeDown()) return mPointerQueue.clear();
                     }
                 }
                 return false;
@@ -1762,7 +1768,7 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
     public boolean isMiniKeyboard() {
         return mMiniKeyboardParent != null && mMiniKeyboardParent != this;
     }
-    
+
     private void onCancelEvent(PointerTracker tracker, int x, int y, long eventTime) {
         tracker.onCancelEvent(x, y, eventTime);
         mPointerQueue.remove(tracker);
@@ -1823,7 +1829,6 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
                 mMiniKeyboardPopup.dismiss();
             }
             mMiniKeyboardVisible = false;
-            mPointerQueue.releaseAllPointersExcept(null, 0); // https://github.com/klausw/hackerskeyboard/issues/477
             invalidateAllKeys();
         }
     }
