@@ -453,11 +453,9 @@
     <string name="default_popup_content">1</string>
 
     <string name="recorrect_warning">FYI: recorrection does not work correctly on pre-Gingerbread devices due to missing operating system support.</string>
-    <string name="no_market_warning">Unable to launch Play Store.</string>
     <!-- Title for Latin keyboard debug settings activity / dialog -->
     <string name="main_setup_configure_imes">Enable keyboard</string>
     <string name="main_setup_set_ime">Set input method</string>
-    <string name="main_setup_get_dicts">More</string>
     <string name="main_setup_input_lang">Input languages</string>
     <string name="main_setup_settings">Settings</string>
     <string name="main_setup_export">Export Settings</string>

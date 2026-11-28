@@ -300,11 +300,9 @@
     </string-array>
 
     <string name="recorrect_warning">Для сведения: рекоррекция не работает правильно на устройствах пре-Gingerbread из-за отсутствия поддержки операционной системы.</string>
-    <string name="no_market_warning">Не удалось запустить Play Store</string>
     <!-- Title for Latin keyboard debug settings activity / dialog -->
     <string name="main_setup_configure_imes">Включить клавиатуру</string>
     <string name="main_setup_set_ime">Установить метод ввода</string>
-    <string name="main_setup_get_dicts">Дополнительно</string>
     <string name="main_setup_input_lang">Языки ввода</string>
     <string name="main_setup_settings">Настройки</string>
     <string name="main_body"><Data>
