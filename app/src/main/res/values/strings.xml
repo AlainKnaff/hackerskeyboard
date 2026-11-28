@@ -397,7 +397,7 @@
     <string name="title_swipe_right">Swipe right</string>
     <string name="title_vol_up">Volume up</string>
     <string name="title_vol_down">Volume down</string>
-        <string-array name="swipe_action_entries">
+    <string-array name="swipe_action_entries">
         <item>(no action)</item>
         <item>Close keyboard</item>
         <item>Toggle extension row</item>
@@ -410,7 +410,7 @@
         <item>Previous language</item>
         <item>Next language</item>
         <item>Paste</item>
-        </string-array>
+    </string-array>
     <string-array name="swipe_action_values">
         <item>none</item>
         <item>close</item>
