@@ -285,7 +285,8 @@
         <item>Увеличить высоту</item>
         <item>Уменьшить высоту</item>
         <item>Предыдущий язык</item>
--       <item>Следующий язык</item>
+	<item>Следующий язык</item>
+	<item>Слава Украине!</item>	
     </string-array>
 
     <string name="title_popup_content">Всплывающая мини клавиатура</string>
