@@ -342,14 +342,10 @@ public class PointerTracker {
                 detectAndSendKey(key, key.x, key.y, -1);            
             }
         } else {
-            // Send first and/or last key only.
+            // Send first key only. Last key will be handled in onUpEvent
             int n = sSlideKeys.size();
             if (n > 0 && (slideMode & 1) > 0) {
                 Key key = sSlideKeys.get(0);
-                detectAndSendKey(key, key.x, key.y, -1);            
-            }
-            if (n > 1 && (slideMode & 2) > 0) {
-                Key key = sSlideKeys.get(n - 1);
                 detectAndSendKey(key, key.x, key.y, -1);            
             }
         }
@@ -422,11 +418,16 @@ public class PointerTracker {
     }
 
     public void onUpEvent(int x, int y, long eventTime) {
+        onUpEvent(x, y, eventTime, false);
+    }
+
+    void onUpEvent(int x, int y, long eventTime, boolean fromMiniKeyboard) {
         if (DEBUG)
             debugLog("onUpEvent  :", x, y);
         mHandler.cancelKeyTimers();
         mHandler.cancelPopupPreview();
         showKeyPreviewAndUpdateKey(NOT_A_KEY);
+        boolean wasSlidingKeyInput = mIsInSlidingKeyInput;
         mIsInSlidingKeyInput = false;
         sendSlideKeys();
         if (mKeyAlreadyProcessed)
@@ -439,7 +440,9 @@ public class PointerTracker {
             y = mKeyState.getKeyY();
         }
         if (!mIsRepeatableKey) {
-            detectAndSendKey(keyIndex, x, y, eventTime);
+            int slideMode = LatinIME.sKeyboardSettings.sendSlideKeys;
+            if(fromMiniKeyboard || !wasSlidingKeyInput || (slideMode & 6) != 0)
+                detectAndSendKey(keyIndex, x, y, eventTime);
         }
 
         if (isValidKeyIndex(keyIndex))

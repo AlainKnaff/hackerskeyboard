@@ -633,7 +633,7 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
 		}
                 return false;
 	      } finally {
-		flinging = false;
+                flinging = false;
 	      }
             }
         };
@@ -1767,7 +1767,9 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
                         + tracker.mPointerId);
             }
         }
-        tracker.onUpEvent(x, y, eventTime);
+        tracker.onUpEvent(x, y, eventTime,
+                          mMiniKeyboardParent != null &&
+                          mMiniKeyboardParent != this);
         mPointerQueue.remove(tracker);
     }
 
@@ -1831,10 +1833,10 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
                 mMiniKeyboardPopup.dismiss();
             }
             mMiniKeyboardVisible = false;
-	    if(flinging)
-		mPointerQueue.clear();
-	    else
-		mPointerQueue.releaseAllPointersExcept(null, 0); // https://github.com/klausw/hackerskeyboard/issues/477
+            if(flinging)
+                mPointerQueue.clear();
+            else
+                mPointerQueue.releaseAllPointersExcept(null, 0); // https://github.com/klausw/hackerskeyboard/issues/477
             invalidateAllKeys();
         }
     }
