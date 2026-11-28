@@ -1,0 +1,2 @@
+- Fix Gestures and Sliding key events
+- Added "paste" action for use in a Gesture
