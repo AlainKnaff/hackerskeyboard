@@ -329,30 +329,30 @@ public class PointerTracker {
             sSlideKeys.add(key);
         }
     }
-    
+
     /*package*/ static void clearSlideKeys() {
         sSlideKeys.clear();
     }
-    
+
     void sendSlideKeys() {
         if (!sSlideKeyHack) return;
         int slideMode = LatinIME.sKeyboardSettings.sendSlideKeys;
         if ((slideMode & 4) > 0) {
             // send all
             for (Key key : sSlideKeys) {
-                detectAndSendKey(key, key.x, key.y, -1);            
+                detectAndSendKey(key, key.x, key.y, -1);
             }
         } else {
             // Send first key only. Last key will be handled in onUpEvent
             int n = sSlideKeys.size();
             if (n > 0 && (slideMode & 1) > 0) {
                 Key key = sSlideKeys.get(0);
-                detectAndSendKey(key, key.x, key.y, -1);            
+                detectAndSendKey(key, key.x, key.y, -1);
             }
         }
         clearSlideKeys();
     }
-    
+
     public void onMoveEvent(int x, int y, long eventTime) {
         if (DEBUG_MOVE)
             debugLog("onMoveEvent:", x, y);
@@ -419,11 +419,6 @@ public class PointerTracker {
     }
 
     private boolean shouldIgnoreSlide() {
-        Log.i(TAG, "Should ignore="+mProxy.isMiniKeyboard()+" "+
-              (!mProxy.isMiniKeyboard() &&
-               mIsInSlidingKeyInput &&
-               (LatinIME.sKeyboardSettings.sendSlideKeys & 6) == 0));
-        
         return !mProxy.isMiniKeyboard() &&
             mIsInSlidingKeyInput &&
             (LatinIME.sKeyboardSettings.sendSlideKeys & 6) == 0;
@@ -552,7 +547,7 @@ public class PointerTracker {
         detectAndSendKey(getKey(index), x, y, eventTime);
         mLastSentIndex = index;
     }
-    
+
     private void detectAndSendKey(Key key, int x, int y, long eventTime) {
         final OnKeyboardActionListener listener = mListener;
 
