@@ -424,10 +424,6 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
                 mQueue.add(tracker);
         }
 
-	public void clear() {
-            mQueue.clear();
-	}
-
         public void remove(PointerTracker tracker) {
             mQueue.remove(tracker);
         }
@@ -476,8 +472,6 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
     public LatinKeyboardBaseView(Context context, AttributeSet attrs) {
         this(context, attrs, R.attr.keyboardViewStyle);
     }
-
-    private boolean flinging = false;
 
     public LatinKeyboardBaseView(Context context, AttributeSet attrs, int defStyle) {
         super(context, attrs, defStyle);
@@ -593,9 +587,6 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
             @Override
             public boolean onFling(MotionEvent me1, MotionEvent me2, float velocityX,
                     float velocityY) {
-	      try {
-                flinging = true;
-
                 final float absX = Math.abs(velocityX);
                 final float absY = Math.abs(velocityY);
                 float deltaX = me2.getX() - me1.getX();
@@ -632,9 +623,6 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
                     }
 		}
                 return false;
-	      } finally {
-                flinging = false;
-	      }
             }
         };
 
@@ -1833,10 +1821,7 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
                 mMiniKeyboardPopup.dismiss();
             }
             mMiniKeyboardVisible = false;
-            if(flinging)
-                mPointerQueue.clear();
-            else
-                mPointerQueue.releaseAllPointersExcept(null, 0); // https://github.com/klausw/hackerskeyboard/issues/477
+            mPointerQueue.releaseAllPointersExcept(null, 0); // https://github.com/klausw/hackerskeyboard/issues/477
             invalidateAllKeys();
         }
     }
