@@ -621,7 +621,7 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
                     if (mDisambiguateSwipe && endingVelocityY >= velocityY / 4) {
                         if (swipeDown()) return true;
                     }
-		}
+                }
                 return false;
             }
         };
@@ -1755,12 +1755,14 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
                         + tracker.mPointerId);
             }
         }
-        tracker.onUpEvent(x, y, eventTime,
-                          mMiniKeyboardParent != null &&
-                          mMiniKeyboardParent != this);
+        tracker.onUpEvent(x, y, eventTime);
         mPointerQueue.remove(tracker);
     }
 
+    public boolean isMiniKeyboard() {
+        return mMiniKeyboardParent != null && mMiniKeyboardParent != this;
+    }
+    
     private void onCancelEvent(PointerTracker tracker, int x, int y, long eventTime) {
         tracker.onCancelEvent(x, y, eventTime);
         mPointerQueue.remove(tracker);

@@ -38,6 +38,7 @@ public class PointerTracker {
         public void invalidateKey(Key key);
         public void showPreview(int keyIndex, PointerTracker tracker);
         public boolean hasDistinctMultitouch();
+        public boolean isMiniKeyboard();
     }
 
     public final int mPointerId;
@@ -417,17 +418,24 @@ public class PointerTracker {
         showKeyPreviewAndUpdateKey(keyState.getKeyIndex());
     }
 
-    public void onUpEvent(int x, int y, long eventTime) {
-        onUpEvent(x, y, eventTime, false);
+    private boolean shouldIgnoreSlide() {
+        Log.i(TAG, "Should ignore="+mProxy.isMiniKeyboard()+" "+
+              (!mProxy.isMiniKeyboard() &&
+               mIsInSlidingKeyInput &&
+               (LatinIME.sKeyboardSettings.sendSlideKeys & 6) == 0));
+        
+        return !mProxy.isMiniKeyboard() &&
+            mIsInSlidingKeyInput &&
+            (LatinIME.sKeyboardSettings.sendSlideKeys & 6) == 0;
     }
 
-    void onUpEvent(int x, int y, long eventTime, boolean fromMiniKeyboard) {
+    public void onUpEvent(int x, int y, long eventTime) {
         if (DEBUG)
             debugLog("onUpEvent  :", x, y);
         mHandler.cancelKeyTimers();
         mHandler.cancelPopupPreview();
         showKeyPreviewAndUpdateKey(NOT_A_KEY);
-        boolean wasSlidingKeyInput = mIsInSlidingKeyInput;
+        boolean shouldIgnoreSlide = shouldIgnoreSlide();
         mIsInSlidingKeyInput = false;
         sendSlideKeys();
         if (mKeyAlreadyProcessed)
@@ -440,8 +448,7 @@ public class PointerTracker {
             y = mKeyState.getKeyY();
         }
         if (!mIsRepeatableKey) {
-            int slideMode = LatinIME.sKeyboardSettings.sendSlideKeys;
-            if(fromMiniKeyboard || !wasSlidingKeyInput || (slideMode & 6) != 0)
+            if(!shouldIgnoreSlide)
                 detectAndSendKey(keyIndex, x, y, eventTime);
         }
 
@@ -518,6 +525,9 @@ public class PointerTracker {
     }
 
     private void showKeyPreviewAndUpdateKey(int keyIndex) {
+        if(shouldIgnoreSlide())
+            keyIndex = NOT_A_KEY;
+
         updateKey(keyIndex);
         // The modifier key, such as shift key, should not be shown as preview when multi-touch is
         // supported. On the other hand, if multi-touch is not supported, the modifier key should
