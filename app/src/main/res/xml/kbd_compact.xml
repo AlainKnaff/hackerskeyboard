@@ -36,9 +36,9 @@
         <Key hackkbd:keyLabel="=" hackkbd:shiftLabel="+" />        
         <Key hackkbd:keyLabel="[" hackkbd:shiftLabel="{" />
         <Key hackkbd:keyLabel="]" hackkbd:shiftLabel="}" />
-	<Key hackkbd:codes="@integer/key_home" hackkbd:isModifier="true" hackkbd:keyLabel="Home" />
-	<Key hackkbd:codes="@integer/key_end" hackkbd:isModifier="true" hackkbd:keyLabel="End" />
-	<Key hackkbd:codes="@integer/key_forward_del" hackkbd:isModifier="true" hackkbd:keyLabel="Del" />
+	<Key hackkbd:codes="@integer/key_home" hackkbd:isModifier="true" hackkbd:keyLabel="\u21F1" />
+	<Key hackkbd:codes="@integer/key_end" hackkbd:isModifier="true" hackkbd:keyLabel="\u21F2" />
+	<Key hackkbd:codes="@integer/key_forward_del" hackkbd:isModifier="true" hackkbd:keyLabel="\u2326" />
     </Row>
 
     <Row>
