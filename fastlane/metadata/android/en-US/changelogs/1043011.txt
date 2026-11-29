@@ -1,0 +1,3 @@
+- Symbolic labels for Home, End and Del in extension row: looks less crowded
+- Compose sequences for function keys
+- Compose and circle keys available in compact layout (on long-press TAB)
