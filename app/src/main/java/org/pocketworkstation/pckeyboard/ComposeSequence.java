@@ -440,7 +440,7 @@ public class ComposeSequence {
         put("^o", "ô");
         put("~o", "õ");
         put("\"o", "ö");
-        put(":-", "÷");
+        // put(":-", "÷"); // interferes with smiley
         put("-:", "÷");
         put("/o", "ø");
         put("`u", "ù");
@@ -1142,6 +1142,12 @@ public class ComposeSequence {
         put("fb", "\33[23~");
         put("fc", "\33[24~");
         put("\\o/", "🙌");
+
+	// Classical smileys as emojis
+        put(":-)", "😀");
+        put(":-(", "😞");
+        put(":^(", "😉");
+        put("<3", "❤️");
     }
 
     static { reset(); }
