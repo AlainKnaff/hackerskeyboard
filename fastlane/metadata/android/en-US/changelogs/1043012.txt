@@ -1,0 +1,3 @@
+- Smileys as compose characters
+- Fix flags in popup_tab.xml: Compose is not a cursor, and it is on the right edge
+- Fix Github URL in Russian translation
