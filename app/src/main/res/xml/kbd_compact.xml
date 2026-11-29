@@ -33,12 +33,12 @@
         <Key hackkbd:keyLabel="-" hackkbd:shiftLabel="_" />
         <Key hackkbd:keyLabel="\\" hackkbd:shiftLabel="|" />
         <Key hackkbd:keyLabel=";" hackkbd:shiftLabel=":" />
-        <Key hackkbd:keyLabel="=" hackkbd:shiftLabel="+" />        
+        <Key hackkbd:keyLabel="=" hackkbd:shiftLabel="+" />
         <Key hackkbd:keyLabel="[" hackkbd:shiftLabel="{" />
         <Key hackkbd:keyLabel="]" hackkbd:shiftLabel="}" />
-	<Key hackkbd:codes="@integer/key_home" hackkbd:isModifier="true" hackkbd:keyLabel="\u21F1" />
-	<Key hackkbd:codes="@integer/key_end" hackkbd:isModifier="true" hackkbd:keyLabel="\u21F2" />
-	<Key hackkbd:codes="@integer/key_forward_del" hackkbd:isModifier="true" hackkbd:keyLabel="\u2326" />
+	<Key hackkbd:codes="@integer/key_home" hackkbd:isModifier="true" hackkbd:keyLabel="&#x21F1;" />
+	<Key hackkbd:codes="@integer/key_end" hackkbd:isModifier="true" hackkbd:keyLabel="&#x21F2;" />
+	<Key hackkbd:codes="@integer/key_forward_del" hackkbd:isModifier="true" hackkbd:keyLabel="&#x2326;" />
     </Row>
 
     <Row>
