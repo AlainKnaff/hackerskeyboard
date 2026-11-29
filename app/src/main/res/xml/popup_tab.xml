@@ -17,7 +17,7 @@
         <Key
             hackkbd:codes="@integer/key_settings"
             hackkbd:keyIcon="@drawable/sym_keyboard_settings"
-            hackkbd:keyEdgeFlags="right" />
+            />
         <Key
             hackkbd:codes="@integer/key_dpad_center"
             hackkbd:isModifier="true"
@@ -26,7 +26,7 @@
         <Key
             hackkbd:codes="@integer/key_compose"
             hackkbd:isModifier="true"
-            hackkbd:isCursor="true"
-            hackkbd:keyLabel="&#x2384;" />
+            hackkbd:keyLabel="&#x2384;"
+	    hackkbd:keyEdgeFlags="right" />
     </Row>
 </Keyboard>
