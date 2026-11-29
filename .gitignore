@@ -12,6 +12,4 @@
 .externalNativeBuild
 /app/.cxx
 .env
-.gitignore
-README.html
 keystore.jks
