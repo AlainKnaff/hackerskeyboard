@@ -199,7 +199,7 @@
     <string-array name="keyboard_layout_modes" translatable="false">
         <item>@string/layout_ics</item>
         <item>@string/layout_ics_darker</item>
-		<item>@string/layout_material_black</item>
+	<item>@string/layout_material_black</item>
         <item>@string/layout_material_dark</item>
         <item>@string/layout_material_light</item>
         <item>@string/layout_gingerbread</item>
@@ -216,9 +216,9 @@
     <string-array name="keyboard_layout_modes_values" translatable="false">
         <item>0</item>
         <item>6</item>
-        <item>5</item>
-        <item>4</item>
         <item>7</item>
+        <item>4</item>
+        <item>5</item>
         <item>1</item>
         <item>2</item>
         <item>3</item>
