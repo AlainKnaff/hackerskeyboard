@@ -2834,6 +2834,7 @@ public class LatinIME extends InputMethodService implements
 
 	InputConnection connection = getCurrentInputConnection();
 	if (connection != null) {
+	    connection.finishComposingText();
 	    connection.commitText(text.toString(), 1);
 	}
     }
