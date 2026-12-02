@@ -64,14 +64,14 @@ public class KeyboardSwitcher implements
     public static final String DEFAULT_LAYOUT_ID = "0";
     public static final String PREF_KEYBOARD_LAYOUT = "pref_keyboard_layout";
     private static final int[] THEMES = new int[] {
-        /* 0 */ R.layout.input_ics,
-        /* 1 */ R.layout.input_gingerbread,
-        /* 2 */ R.layout.input_stone_bold,
-        /* 3 */ R.layout.input_trans_neon,
-        /* 4 */ R.layout.input_material_dark,
-        /* 5 */ R.layout.input_material_light,
-        /* 6 */ R.layout.input_ics_darker,
-        /* 7 */ R.layout.input_material_black,
+        R.layout.input_ics,           // 0
+        R.layout.input_gingerbread,   // 1
+        R.layout.input_stone_bold,    // 2
+        R.layout.input_trans_neon,    // 3
+        R.layout.input_material_dark, // 4
+        R.layout.input_material_light,// 5
+        R.layout.input_ics_darker,    // 6
+        R.layout.input_material_black,// 7
     };
 
     // Tables which contains resource ids for each character theme color
