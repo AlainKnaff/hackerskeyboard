@@ -41,7 +41,7 @@ import android.text.AutoText;
 import android.text.InputType;
 import android.util.Log;
 
-public class LatinIMESettings extends PreferenceActivity
+public class LatinIMESettings extends PreferenceActivityCompat
         implements SharedPreferences.OnSharedPreferenceChangeListener,
         DialogInterface.OnDismissListener {
 
@@ -76,6 +76,8 @@ public class LatinIMESettings extends PreferenceActivity
     protected void onCreate(Bundle icicle) {
         super.onCreate(icicle);
         addPreferencesFromResource(R.xml.prefs);
+	fixSystemInsets();
+	
         mQuickFixes = (CheckBoxPreference) findPreference(QUICK_FIXES_KEY);
         mVoicePreference = (ListPreference) findPreference(VOICE_SETTINGS_KEY);
         mSettingsKeyPreference = (ListPreference) findPreference(PREF_SETTINGS_KEY);

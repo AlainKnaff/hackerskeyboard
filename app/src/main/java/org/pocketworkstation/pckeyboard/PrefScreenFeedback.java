@@ -24,13 +24,16 @@ import android.os.Bundle;
 import android.preference.ListPreference;
 import android.preference.PreferenceActivity;
 
-public class PrefScreenFeedback extends PreferenceActivity
+public class PrefScreenFeedback extends PreferenceActivityCompat
         implements SharedPreferences.OnSharedPreferenceChangeListener {
 
     @Override
     protected void onCreate(Bundle icicle) {
         super.onCreate(icicle);
+
         addPreferencesFromResource(R.xml.prefs_feedback);
+	fixSystemInsets();
+
         SharedPreferences prefs = getPreferenceManager().getSharedPreferences();
         prefs.registerOnSharedPreferenceChangeListener(this);
     }
@@ -45,7 +48,7 @@ public class PrefScreenFeedback extends PreferenceActivity
     public void onSharedPreferenceChanged(SharedPreferences prefs, String key) {
         (new BackupManager(this)).dataChanged();
     }
-    
+
     @Override
     protected void onResume() {
         super.onResume();

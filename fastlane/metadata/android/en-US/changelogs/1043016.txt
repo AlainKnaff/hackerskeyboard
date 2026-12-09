@@ -1,0 +1,1 @@
+Fix preference screen layouts for Android 15

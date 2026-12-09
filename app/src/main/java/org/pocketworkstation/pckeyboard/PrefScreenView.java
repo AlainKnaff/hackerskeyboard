@@ -25,7 +25,7 @@ import android.preference.ListPreference;
 import android.preference.Preference;
 import android.preference.PreferenceActivity;
 
-public class PrefScreenView extends PreferenceActivity
+public class PrefScreenView extends PreferenceActivityCompat
         implements SharedPreferences.OnSharedPreferenceChangeListener {
 
     private ListPreference mRenderModePreference;
@@ -34,6 +34,8 @@ public class PrefScreenView extends PreferenceActivity
     protected void onCreate(Bundle icicle) {
         super.onCreate(icicle);
         addPreferencesFromResource(R.xml.prefs_view);
+	fixSystemInsets();
+
         SharedPreferences prefs = getPreferenceManager().getSharedPreferences();
         prefs.registerOnSharedPreferenceChangeListener(this);
         mRenderModePreference = (ListPreference) findPreference(LatinIME.PREF_RENDER_MODE);
@@ -49,7 +51,7 @@ public class PrefScreenView extends PreferenceActivity
     public void onSharedPreferenceChanged(SharedPreferences prefs, String key) {
         (new BackupManager(this)).dataChanged();
     }
-    
+
     @Override
     protected void onResume() {
         super.onResume();
